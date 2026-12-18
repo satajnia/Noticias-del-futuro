@@ -1,0 +1,678 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Noticias del Futuro — Bio-Tech 2026</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Orbitron (futuristic headers), Share Tech Mono (LED displays), Inter (clean reading) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Orbitron', 'sans-serif'],
+            mono: ['Share Tech Mono', 'monospace'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            asphalt: '#0b0d10',
+            steel: '#14181e',
+            panel: '#1a2029',
+            ledRed: '#ff3b30',
+            ledAmber: '#ffaa00',
+            ledGreen: '#34e86a',
+            fluxBlue: '#38bdf8',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Subtle DeLorean metallic background with perspective glowing grid */
+    body {
+      background-color: #0b0d10;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(255, 170, 0, 0.08) 0%, transparent 50%),
+        linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 36px 36px, 36px 36px;
+      color: #e5e7eb;
+    }
+
+    /* LED Display glow effects */
+    .led-red-text {
+      color: #ff453a;
+      text-shadow: 0 0 8px rgba(255, 59, 48, 0.65);
+    }
+    .led-amber-text {
+      color: #ffbf3f;
+      text-shadow: 0 0 8px rgba(255, 170, 0, 0.65);
+    }
+    .led-green-text {
+      color: #4ade80;
+      text-shadow: 0 0 8px rgba(52, 232, 106, 0.65);
+    }
+
+    .led-box {
+      background: #07080a;
+      border: 1px solid #2a313c;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.9);
+    }
+
+    /* Smooth audio pulse indicator */
+    @keyframes fluxPulse {
+      0%, 100% {
+        box-shadow: 0 0 8px rgba(56, 189, 248, 0.5), 0 0 18px rgba(255, 170, 0, 0.25);
+        opacity: 1;
+      }
+      50% {
+        box-shadow: 0 0 18px rgba(56, 189, 248, 0.9), 0 0 32px rgba(255, 170, 0, 0.55);
+        opacity: 0.78;
+      }
+    }
+    .flux-active {
+      animation: fluxPulse 1.6s ease-in-out infinite;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0d10;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2a313c;
+      border-radius: 9999px;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col selection:bg-ledAmber/30 selection:text-white">
+
+  <!-- =========================================================
+       TOP TIME CIRCUITS HEADER
+       ========================================================= -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-asphalt/85 border-b border-white/10">
+    <div class="max-w-3xl mx-auto px-4 py-3 sm:py-4">
+
+      <!-- Time Circuit LED Strip -->
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <!-- Mini Flux Capacitor SVG Icon -->
+          <div id="fluxIndicator" class="w-9 h-9 rounded-xl bg-panel border border-white/15 flex items-center justify-center shrink-0 transition-all">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M12 12L5 5" class="text-fluxBlue" />
+              <path d="M12 12L19 5" class="text-fluxBlue" />
+              <path d="M12 12V20" class="text-ledAmber" />
+              <circle cx="12" cy="12" r="2.2" fill="#38bdf8" class="text-white" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="font-display font-bold text-base sm:text-lg tracking-wider text-white truncate">
+              NOTICIAS <span class="text-ledAmber">DEL FUTURO</span>
+            </h1>
+            <p class="font-mono text-[11px] sm:text-xs text-gray-400 tracking-widest truncate">
+              2026 — ENLACE BIO-TECH
+            </p>
+          </div>
+        </div>
+
+        <!-- Compact Time Circuit Year Readout -->
+        <div class="hidden sm:flex items-center gap-1.5 shrink-0">
+          <div class="led-box rounded-lg px-2.5 py-1 text-center">
+            <span class="block font-mono text-[9px] text-gray-500 uppercase tracking-widest">Mes</span>
+            <span class="font-mono text-sm led-red-text tracking-widest">DIC</span>
+          </div>
+          <div class="led-box rounded-lg px-2.5 py-1 text-center">
+            <span class="block font-mono text-[9px] text-gray-500 uppercase tracking-widest">Año</span>
+            <span class="font-mono text-sm led-green-text tracking-widest">2026</span>
+          </div>
+          <div class="led-box rounded-lg px-2.5 py-1 text-center">
+            <span class="block font-mono text-[9px] text-gray-500 uppercase tracking-widest">Estado</span>
+            <span id="headerStatusLed" class="font-mono text-sm led-amber-text tracking-widest">LISTO</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Status & Global Audio Briefing Button -->
+      <div class="flex flex-col sm:flex-row sm:items-center gap-2.5">
+        <!-- Real-time Search Bar -->
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Buscar noticias, tecnología, entidades..."
+            aria-label="Buscar noticias"
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-steel border border-white/10 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-ledAmber/70 focus:ring-1 focus:ring-ledAmber/40 transition-all"
+          />
+        </div>
+
+        <!-- Global Play All Button -->
+        <button
+          id="playAllBtn"
+          type="button"
+          class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 active:scale-[0.98] text-black font-semibold text-sm shadow-lg shadow-amber-500/20 transition-all shrink-0 cursor-pointer"
+        >
+          <svg id="playAllIcon" class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+          <span id="playAllLabel">Escuchar todo el boletín</span>
+        </button>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <nav aria-label="Filtrar por categoría" class="flex items-center gap-2 mt-3 overflow-x-auto no-scrollbar pb-0.5">
+        <button type="button" data-category="Todos" class="filter-pill active-pill px-3 py-1.5 rounded-full font-mono text-xs tracking-wide whitespace-nowrap border transition-all cursor-pointer">
+          Todos
+        </button>
+        <button type="button" data-category="Biocomputación" class="filter-pill px-3 py-1.5 rounded-full font-mono text-xs tracking-wide whitespace-nowrap border transition-all cursor-pointer">
+          Biocomputación
+        </button>
+        <button type="button" data-category="Biomecánica" class="filter-pill px-3 py-1.5 rounded-full font-mono text-xs tracking-wide whitespace-nowrap border transition-all cursor-pointer">
+          Biomecánica
+        </button>
+        <button type="button" data-category="Células Sintéticas" class="filter-pill px-3 py-1.5 rounded-full font-mono text-xs tracking-wide whitespace-nowrap border transition-all cursor-pointer">
+          Células Sintéticas
+        </button>
+        <button type="button" data-category="IA & Robótica" class="filter-pill px-3 py-1.5 rounded-full font-mono text-xs tracking-wide whitespace-nowrap border transition-all cursor-pointer">
+          IA &amp; Robótica
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN CONTENT: ARTICLES FEED
+       ========================================================= -->
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-6">
+
+    <!-- Audio Alert / Unsupported Speech Banner (hidden by default) -->
+    <div id="audioNotice" class="hidden mb-5 rounded-xl bg-red-950/50 border border-ledRed/40 px-4 py-3 text-sm text-red-200">
+      Tu navegador no admite síntesis de voz (Web Speech API). Puedes seguir leyendo y buscando todos los artículos normalmente.
+    </div>
+
+    <!-- Compact Index Counter -->
+    <div class="flex items-center justify-between mb-4 px-1">
+      <p id="resultsCounter" class="font-mono text-xs text-gray-400 tracking-wider">
+        MOSTRANDO <span class="text-ledGreen">6</span> / 6 TRANSMISIONES
+      </p>
+      <p id="nowPlayingText" class="font-mono text-xs text-fluxBlue truncate max-w-[55%] hidden">
+        ● REPRODUCIENDO AUDIO
+      </p>
+    </div>
+
+    <!-- Articles Container (rendered dynamically by JS) -->
+    <section id="articlesContainer" class="space-y-4"></section>
+
+    <!-- Empty Search State -->
+    <div id="emptyState" class="hidden text-center py-14 px-6 rounded-2xl bg-steel/60 border border-white/10">
+      <p class="font-mono text-ledAmber text-sm tracking-widest mb-2">SIN REGISTROS EN ESTA LÍNEA TEMPORAL</p>
+      <p class="text-gray-400 text-sm mb-4">No encontramos artículos que coincidan con tu búsqueda.</p>
+      <button
+        id="resetFiltersBtn"
+        type="button"
+        class="px-4 py-2 rounded-xl bg-panel border border-white/15 hover:border-ledAmber/50 text-sm text-white transition-all cursor-pointer"
+      >
+        Restablecer filtros
+      </button>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="border-t border-white/10 bg-asphalt/80 mt-8">
+    <div class="max-w-3xl mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+      <p class="font-mono text-xs text-gray-400 tracking-wider">
+        Publicado en GitHub Pages &bull; <span class="text-ledAmber">Noticias del Futuro</span>
+      </p>
+      <p class="font-mono text-[11px] text-gray-500">
+        88 MPH &bull; SÍNTESIS DE VOZ ES-ES INTEGRADA
+      </p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       APPLICATION LOGIC (DATA, SEARCH, FILTER & WEB SPEECH API)
+       ========================================================= -->
+  <script>
+    // Complete dataset of the 2026 bio-tech news briefing
+    const ARTICLES = [
+      {
+        id: 1,
+        code: "BT-01",
+        category: "Biocomputación",
+        date: "ABRIL 2026",
+        source: "Universidad de Princeton",
+        accent: "amber",
+        title: "Neuronas humanas en chips 3D: computación viva ultraeficiente",
+        summary:
+          "Investigadores de Princeton presentaron un dispositivo biohíbrido en 3D que integra neuronas vivas con una malla microscópica flexible de electrodos.",
+        body:
+          "En abril de 2026, investigadores de la Universidad de Princeton presentaron un dispositivo biohíbrido en tres dimensiones que integra neuronas humanas vivas con una malla microscópica flexible de cables metálicos y electrodos. Al entrenar estas redes neuronales biológicas con estímulos eléctricos, lograron que el sistema reconociera patrones espaciales y temporales. El gran objetivo es cerrar la brecha energética brutal frente a la inteligencia artificial actual: nuestro cerebro realiza cálculos complejos consumiendo aproximadamente una millonésima parte de la energía que gasta una IA moderna."
+      },
+      {
+        id: 2,
+        code: "BT-02",
+        category: "Biomecánica",
+        date: "MARZO 2026",
+        source: "MIT",
+        accent: "green",
+        title: "Implantes vivos para revivir órganos paralizados",
+        summary:
+          "El MIT desarrolló un sistema biohíbrido que reconecta nervios para convertir músculos en pequeños motores naturales.",
+        body:
+          "En marzo de 2026, el Instituto Tecnológico de Massachusetts (MIT) desarrolló el primer sistema biohíbrido vivo que utiliza nervios reconectados para convertir músculos en pequeños motores capaces de devolver movimiento a órganos paralizados. Representa un paso gigante más allá de los marcapasos o implantes rígidos tradicionales, aprovechando la propia eficiencia bioquímica del cuerpo humano."
+      },
+      {
+        id: 3,
+        code: "BT-03",
+        category: "Células Sintéticas",
+        date: "2026",
+        source: "Biología Sintética / Syntax Bio",
+        accent: "red",
+        title: "Células sintéticas y programación celular sin cortar ADN",
+        summary:
+          "Primera célula sintética capaz de crecer y dividirse por sí misma, junto con la tecnología Cellgorithm para crear células productoras de insulina en 4 días.",
+        body:
+          "Por primera vez en 2026, los científicos han logrado construir una célula sintética capaz de crecer y dividirse por sí misma, uno de los mayores hitos biológicos de la década. En paralelo, empresas como Syntax Bio están usando una tecnología epigenética llamada Cellgorithm —basada en CRISPR sin cortar el ADN— para dar instrucciones directas a células madre y transformarlas en células beta pancreáticas, productoras de insulina, en apenas cuatro días."
+      },
+      {
+        id: 4,
+        code: "BT-04",
+        category: "IA & Robótica",
+        date: "NOVIEMBRE 2026",
+        source: "Neuro-Robótica",
+        accent: "amber",
+        title: "Un cerebro digital de mosca controlando un cuerpo robótico",
+        summary:
+          "Una simulación digital completa del cerebro de una mosca de la fruta mueve un cuerpo virtual y físico de forma autónoma.",
+        body:
+          "A finales de noviembre de 2026, un equipo científico conectó una simulación digital del cerebro de una mosca de la fruta a un cuerpo virtual y físico para hacerla caminar de forma autónoma. Es uno de los experimentos más cercanos a cargar un sistema nervioso real en una máquina, abriendo una nueva era en el control motor robótico de bajo consumo."
+      },
+      {
+        id: 5,
+        code: "BT-05",
+        category: "Biomecánica",
+        date: "2026",
+        source: "ETH Zúrich",
+        accent: "green",
+        title: "Robótica biohíbrida con músculos y tendones reales impresos en 3D",
+        summary:
+          "Unidades funcionales de músculo y tendón vivos acopladas a hueso sintético para eliminar pérdidas de energía.",
+        body:
+          "Investigadores del ETH Zúrich lograron imprimir en 3D unidades funcionales de músculo y tendón vivos acopladas a un hueso sintético rígido. Al imitar el tendón natural como amortiguador y transmisor de fuerza, han resuelto el problema histórico de pérdida de energía mecánica al unir tejido blando vivo con piezas mecánicas duras en robótica y prótesis de nueva generación."
+      },
+      {
+        id: 6,
+        code: "BT-06",
+        category: "IA & Robótica",
+        date: "NOVIEMBRE 2026",
+        source: "Laboratorios Autónomos",
+        accent: "red",
+        title: "Laboratorios biológicos gestionados íntegramente por agentes de IA",
+        summary:
+          "Agentes de inteligencia artificial diseñan y ejecutan experimentos biológicos de forma autónoma.",
+        body:
+          "En noviembre de 2026 se documentó un laboratorio de biología operado íntegramente por agentes de inteligencia artificial que diseñaban, ejecutaban y ajustaban experimentos de forma autónoma. Los investigadores humanos únicamente entraban para vaciar la basura y reponer suministros básicos, acelerando drásticamente los ciclos de descubrimiento científico."
+      }
+    ];
+
+    // Accent style mapping matching Time Circuits LED palette
+    const ACCENT_STYLES = {
+      amber: {
+        badge: "text-ledAmber border-ledAmber/40 bg-ledAmber/10",
+        dot: "bg-ledAmber shadow-[0_0_8px_rgba(255,170,0,0.8)]",
+        borderHover: "hover:border-ledAmber/45",
+      },
+      green: {
+        badge: "text-ledGreen border-ledGreen/40 bg-ledGreen/10",
+        dot: "bg-ledGreen shadow-[0_0_8px_rgba(52,232,106,0.8)]",
+        borderHover: "hover:border-ledGreen/45",
+      },
+      red: {
+        badge: "text-ledRed border-ledRed/40 bg-ledRed/10",
+        dot: "bg-ledRed shadow-[0_0_8px_rgba(255,59,48,0.8)]",
+        borderHover: "hover:border-ledRed/45",
+      },
+    };
+
+    // UI State
+    let activeCategory = "Todos";
+    let searchQuery = "";
+    let currentlySpeakingId = null; // article id or "ALL"
+    let isReadingAll = false;
+    let readAllQueue = [];
+    let readAllIndex = 0;
+
+    // DOM References
+    const articlesContainer = document.getElementById("articlesContainer");
+    const searchInput = document.getElementById("searchInput");
+    const filterPills = document.querySelectorAll(".filter-pill");
+    const resultsCounter = document.getElementById("resultsCounter");
+    const emptyState = document.getElementById("emptyState");
+    const resetFiltersBtn = document.getElementById("resetFiltersBtn");
+    const playAllBtn = document.getElementById("playAllBtn");
+    const playAllLabel = document.getElementById("playAllLabel");
+    const playAllIcon = document.getElementById("playAllIcon");
+    const fluxIndicator = document.getElementById("fluxIndicator");
+    const headerStatusLed = document.getElementById("headerStatusLed");
+    const nowPlayingText = document.getElementById("nowPlayingText");
+    const audioNotice = document.getElementById("audioNotice");
+
+    const speechSupported = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+    if (!speechSupported) {
+      audioNotice.classList.remove("hidden");
+      playAllBtn.disabled = true;
+      playAllBtn.classList.add("opacity-50", "cursor-not-allowed");
+    }
+
+    // Filter pills active/inactive classes
+    function updatePillStyles() {
+      filterPills.forEach((pill) => {
+        const isActive = pill.dataset.category === activeCategory;
+        if (isActive) {
+          pill.classList.add("bg-ledAmber/15", "text-ledAmber", "border-ledAmber/60");
+          pill.classList.remove("bg-steel", "text-gray-400", "border-white/10", "hover:text-white");
+        } else {
+          pill.classList.remove("bg-ledAmber/15", "text-ledAmber", "border-ledAmber/60");
+          pill.classList.add("bg-steel", "text-gray-400", "border-white/10", "hover:text-white");
+        }
+      });
+    }
+
+    // Returns filtered articles array
+    function getFilteredArticles() {
+      const q = searchQuery.trim().toLowerCase();
+      return ARTICLES.filter((art) => {
+        const matchesCat = activeCategory === "Todos" || art.category === activeCategory;
+        if (!matchesCat) return false;
+        if (!q) return true;
+        return (
+          art.title.toLowerCase().includes(q) ||
+          art.category.toLowerCase().includes(q) ||
+          art.source.toLowerCase().includes(q) ||
+          art.summary.toLowerCase().includes(q) ||
+          art.body.toLowerCase().includes(q)
+        );
+      });
+    }
+
+    // Pick the best Spanish voice available on the device
+    function getSpanishVoice() {
+      if (!speechSupported) return null;
+      const voices = window.speechSynthesis.getVoices();
+      return (
+        voices.find((v) => v.lang === "es-ES") ||
+        voices.find((v) => v.lang.startsWith("es-")) ||
+        null
+      );
+    }
+
+    // Update header & card audio indicators
+    function updateAudioUI() {
+      const isPlaying = currentlySpeakingId !== null;
+
+      if (isPlaying) {
+        fluxIndicator.classList.add("flux-active", "border-fluxBlue/60");
+        headerStatusLed.textContent = "AUDIO";
+        headerStatusLed.className = "font-mono text-sm led-green-text tracking-widest";
+        nowPlayingText.classList.remove("hidden");
+      } else {
+        fluxIndicator.classList.remove("flux-active", "border-fluxBlue/60");
+        headerStatusLed.textContent = "LISTO";
+        headerStatusLed.className = "font-mono text-sm led-amber-text tracking-widest";
+        nowPlayingText.classList.add("hidden");
+      }
+
+      // Global Play All button state
+      if (isReadingAll) {
+        playAllLabel.textContent = "Detener boletín";
+        playAllIcon.innerHTML = '<rect x="6" y="6" width="12" height="12" rx="2"></rect>';
+      } else {
+        playAllLabel.textContent = "Escuchar todo el boletín";
+        playAllIcon.innerHTML = '<polygon points="5 3 19 12 5 21 5 3"></polygon>';
+      }
+
+      // Individual card buttons
+      document.querySelectorAll(".speak-btn").forEach((btn) => {
+        const id = Number(btn.dataset.id);
+        const label = btn.querySelector(".btn-label");
+        const icon = btn.querySelector(".btn-icon");
+        const card = btn.closest("article");
+
+        if (currentlySpeakingId === id) {
+          btn.classList.remove("bg-panel", "text-white", "border-white/15", "hover:border-fluxBlue/60");
+          btn.classList.add("bg-fluxBlue/20", "text-fluxBlue", "border-fluxBlue/60");
+          label.textContent = "Detener";
+          icon.innerHTML = '<rect x="6" y="6" width="12" height="12" rx="2"></rect>';
+          if (card) card.classList.add("ring-1", "ring-fluxBlue/50");
+        } else {
+          btn.classList.add("bg-panel", "text-white", "border-white/15", "hover:border-fluxBlue/60");
+          btn.classList.remove("bg-fluxBlue/20", "text-fluxBlue", "border-fluxBlue/60");
+          label.textContent = "Escuchar artículo";
+          icon.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>';
+          if (card) card.classList.remove("ring-1", "ring-fluxBlue/50");
+        }
+      });
+    }
+
+    // Stop any active speech cleanly
+    function stopSpeech() {
+      if (speechSupported) {
+        window.speechSynthesis.cancel();
+      }
+      isReadingAll = false;
+      currentlySpeakingId = null;
+      readAllQueue = [];
+      readAllIndex = 0;
+      updateAudioUI();
+    }
+
+    // Speak a single article by ID
+    function speakArticle(article) {
+      if (!speechSupported || !article) return;
+
+      const utterance = new SpeechSynthesisUtterance(
+        `${article.title}. ${article.source}, ${article.date}. ${article.body}`
+      );
+      utterance.lang = "es-ES";
+      utterance.rate = 1.02;
+      const esVoice = getSpanishVoice();
+      if (esVoice) utterance.voice = esVoice;
+
+      currentlySpeakingId = article.id;
+      nowPlayingText.textContent = `● AUDIO: ${article.code}`;
+      updateAudioUI();
+
+      utterance.onend = () => {
+        if (isReadingAll) {
+          readAllIndex++;
+          if (readAllIndex < readAllQueue.length) {
+            speakArticle(readAllQueue[readAllIndex]);
+          } else {
+            stopSpeech();
+          }
+        } else {
+          currentlySpeakingId = null;
+          updateAudioUI();
+        }
+      };
+
+      utterance.onerror = () => {
+        stopSpeech();
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    // Toggle single article audio
+    function toggleArticleAudio(id) {
+      if (!speechSupported) return;
+      if (currentlySpeakingId === id && !isReadingAll) {
+        stopSpeech();
+        return;
+      }
+      stopSpeech();
+      const article = ARTICLES.find((a) => a.id === id);
+      if (article) speakArticle(article);
+    }
+
+    // Toggle continuous briefing audio
+    function togglePlayAll() {
+      if (!speechSupported) return;
+      if (isReadingAll) {
+        stopSpeech();
+        return;
+      }
+      const list = getFilteredArticles();
+      if (!list.length) return;
+      stopSpeech();
+      isReadingAll = true;
+      readAllQueue = list;
+      readAllIndex = 0;
+      speakArticle(readAllQueue[0]);
+    }
+
+    // Render articles into the DOM
+    function renderArticles() {
+      const list = getFilteredArticles();
+      resultsCounter.innerHTML = `MOSTRANDO <span class="text-ledGreen">${list.length}</span> / ${ARTICLES.length} TRANSMISIONES`;
+
+      if (list.length === 0) {
+        articlesContainer.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+
+      articlesContainer.innerHTML = list
+        .map((art) => {
+          const style = ACCENT_STYLES[art.accent] || ACCENT_STYLES.amber;
+          return `
+            <article class="rounded-2xl bg-steel/90 border border-white/10 ${style.borderHover} p-4 sm:p-5 transition-all shadow-lg shadow-black/30">
+              <!-- Top Metadata Row -->
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full ${style.dot}"></span>
+                  <span class="font-mono text-[11px] px-2 py-0.5 rounded-md border ${style.badge}">
+                    ${art.category.toUpperCase()}
+                  </span>
+                </div>
+                <div class="font-mono text-[11px] text-gray-400 tracking-wider">
+                  <span class="text-gray-500">${art.code}</span> &bull; ${art.date}
+                </div>
+              </div>
+
+              <!-- Title & Source -->
+              <h2 class="font-display font-bold text-base sm:text-lg text-white leading-snug mb-1.5">
+                ${art.title}
+              </h2>
+              <p class="font-mono text-xs text-ledAmber/90 mb-3 tracking-wide">
+                Fuente: ${art.source}
+              </p>
+
+              <!-- Readable Body -->
+              <p class="text-sm sm:text-[15px] text-gray-300 leading-relaxed mb-4">
+                ${art.body}
+              </p>
+
+              <!-- Audio Control Footer -->
+              <div class="flex items-center justify-between gap-3 pt-3 border-t border-white/5">
+                <button
+                  type="button"
+                  data-id="${art.id}"
+                  ${!speechSupported ? "disabled" : ""}
+                  class="speak-btn flex items-center gap-2 px-3.5 py-2 rounded-xl bg-panel border border-white/15 hover:border-fluxBlue/60 text-white text-xs sm:text-sm font-medium transition-all cursor-pointer active:scale-[0.98]"
+                >
+                  <svg class="btn-icon w-4 h-4 fill-none stroke-current" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                  </svg>
+                  <span class="btn-label">Escuchar artículo</span>
+                </button>
+                <span class="font-mono text-[10px] text-gray-500 hidden sm:inline tracking-widest">
+                  ES-ES &bull; WEB SPEECH
+                </span>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      // Bind click events to newly rendered speak buttons
+      document.querySelectorAll(".speak-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          toggleArticleAudio(Number(btn.dataset.id));
+        });
+      });
+
+      updateAudioUI();
+    }
+
+    // Event Listeners
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderArticles();
+    });
+
+    filterPills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        activeCategory = pill.dataset.category;
+        updatePillStyles();
+        renderArticles();
+      });
+    });
+
+    resetFiltersBtn.addEventListener("click", () => {
+      activeCategory = "Todos";
+      searchQuery = "";
+      searchInput.value = "";
+      updatePillStyles();
+      renderArticles();
+    });
+
+    playAllBtn.addEventListener("click", togglePlayAll);
+
+    // Stop speech gracefully when leaving the page
+    window.addEventListener("beforeunload", stopSpeech);
+
+    // Initialize voices (needed on some mobile browsers)
+    if (speechSupported && window.speechSynthesis.onvoiceschanged !== undefined) {
+      window.speechSynthesis.onvoiceschanged = () => getSpanishVoice();
+    }
+
+    // Initial render
+    updatePillStyles();
+    renderArticles();
+  </script>
+</body>
+</html>
+```
