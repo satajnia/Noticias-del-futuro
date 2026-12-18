@@ -4,674 +4,676 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Noticias del Futuro — Bio-Tech 2026</title>
+  <title>Noticias del Futuro — Archivo Histórico 2016 – 2026</title>
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Google Fonts: Orbitron (futuristic headers), Share Tech Mono (LED displays), Inter (clean reading) -->
+  <!-- Google Fonts: Orbitron (headers), Share Tech Mono (LED displays), Inter (clean reading) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@600;700;900&family=Share+Tech+Mono&display=swap"
     rel="stylesheet"
   />
 
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            display: ['Orbitron', 'sans-serif'],
-            mono: ['Share Tech Mono', 'monospace'],
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-          },
-          colors: {
-            asphalt: '#0b0d10',
-            steel: '#14181e',
-            panel: '#1a2029',
-            ledRed: '#ff3b30',
-            ledAmber: '#ffaa00',
-            ledGreen: '#34e86a',
-            fluxBlue: '#38bdf8',
-          },
-        },
-      },
-    };
-  </script>
-
   <style>
-    /* Subtle DeLorean metallic background with perspective glowing grid */
-    body {
-      background-color: #0b0d10;
-      background-image:
-        radial-gradient(circle at 50% 0%, rgba(255, 170, 0, 0.08) 0%, transparent 50%),
-        linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
-      background-size: 100% 100%, 36px 36px, 36px 36px;
-      color: #e5e7eb;
+    :root {
+      --bg-asphalt: #0a0c0f;
+      --bg-steel: #12161c;
+      --bg-panel: #181d25;
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --led-red: #ff2a2a;
+      --led-amber: #ffae00;
+      --led-green: #00ff88;
+      --font-display: 'Orbitron', system-ui, -apple-system, sans-serif;
+      --font-mono: 'Share Tech Mono', ui-monospace, SFMono-Regular, monospace;
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
     }
 
-    /* LED Display glow effects */
-    .led-red-text {
-      color: #ff453a;
-      text-shadow: 0 0 8px rgba(255, 59, 48, 0.65);
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
-    .led-amber-text {
-      color: #ffbf3f;
-      text-shadow: 0 0 8px rgba(255, 170, 0, 0.65);
+
+    html {
+      scroll-behavior: smooth;
     }
-    .led-green-text {
-      color: #4ade80;
-      text-shadow: 0 0 8px rgba(52, 232, 106, 0.65);
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: var(--font-sans);
+      color: var(--text-main);
+      background-color: var(--bg-asphalt);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(255, 174, 0, 0.08) 0%, transparent 45%),
+        linear-gradient(rgba(0, 255, 136, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 136, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 34px 34px, 34px 34px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* LED Glow Helpers */
+    .led-red {
+      color: var(--led-red);
+      text-shadow: 0 0 10px rgba(255, 42, 42, 0.65);
+    }
+    .led-amber {
+      color: var(--led-amber);
+      text-shadow: 0 0 10px rgba(255, 174, 0, 0.65);
+    }
+    .led-green {
+      color: var(--led-green);
+      text-shadow: 0 0 10px rgba(0, 255, 136, 0.65);
+    }
+
+    /* Layout Container */
+    .container {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    /* Sticky Header - DeLorean Time Circuits */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(10, 12, 15, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 1rem 0 0.85rem;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(1.15rem, 3.8vw, 1.55rem);
+      letter-spacing: 0.08em;
+      color: #ffffff;
+      line-height: 1.15;
+    }
+
+    .brand-title span {
+      color: var(--led-amber);
+      text-shadow: 0 0 12px rgba(255, 174, 0, 0.45);
+    }
+
+    .brand-subtitle {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    /* Mini Time Circuits Readout */
+    .time-circuits {
+      display: none;
+      align-items: center;
+      gap: 0.45rem;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 600px) {
+      .time-circuits {
+        display: flex;
+      }
     }
 
     .led-box {
-      background: #07080a;
-      border: 1px solid #2a313c;
+      background: #050608;
+      border: 1px solid #262d38;
+      border-radius: 8px;
+      padding: 0.3rem 0.65rem;
+      text-align: center;
       box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.9);
     }
 
-    /* Smooth audio pulse indicator */
-    @keyframes fluxPulse {
-      0%, 100% {
-        box-shadow: 0 0 8px rgba(56, 189, 248, 0.5), 0 0 18px rgba(255, 170, 0, 0.25);
-        opacity: 1;
-      }
-      50% {
-        box-shadow: 0 0 18px rgba(56, 189, 248, 0.9), 0 0 32px rgba(255, 170, 0, 0.55);
-        opacity: 0.78;
-      }
-    }
-    .flux-active {
-      animation: fluxPulse 1.6s ease-in-out infinite;
+    .led-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.14em;
+      color: #6b7280;
+      text-transform: uppercase;
     }
 
-    /* Custom subtle scrollbar */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+    .led-value {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      letter-spacing: 0.08em;
     }
-    ::-webkit-scrollbar-track {
-      background: #0b0d10;
+
+    /* Search Input */
+    .search-wrapper {
+      position: relative;
+      margin-bottom: 0.75rem;
     }
-    ::-webkit-scrollbar-thumb {
-      background: #2a313c;
-      border-radius: 9999px;
+
+    .search-icon {
+      position: absolute;
+      left: 0.9rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 17px;
+      height: 17px;
+      color: #6b7280;
+      pointer-events: none;
     }
-    .no-scrollbar::-webkit-scrollbar {
+
+    .search-input {
+      width: 100%;
+      padding: 0.72rem 1rem 0.72rem 2.6rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: var(--bg-steel);
+      color: #ffffff;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-input::placeholder {
+      color: #6b7280;
+    }
+
+    .search-input:focus {
+      border-color: var(--led-amber);
+      box-shadow: 0 0 0 3px rgba(255, 174, 0, 0.15);
+    }
+
+    /* Filter Pills */
+    .pills-row {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding-bottom: 0.2rem;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .pills-row::-webkit-scrollbar {
       display: none;
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+
+    .filter-pill {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: var(--bg-steel);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      padding: 0.42rem 0.85rem;
+      border-radius: 9999px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-pill:hover {
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .filter-pill.active {
+      color: var(--led-amber);
+      background: rgba(255, 174, 0, 0.12);
+      border-color: rgba(255, 174, 0, 0.65);
+      box-shadow: 0 0 10px rgba(255, 174, 0, 0.18);
+    }
+
+    /* Main Feed */
+    main {
+      flex: 1;
+      padding: 1.5rem 0 2.5rem;
+    }
+
+    .feed-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      padding: 0 0.2rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .articles-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    /* Article Card */
+    .article-card {
+      background: rgba(18, 22, 28, 0.92);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 1.25rem;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      transition: transform 0.18s ease, border-color 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (min-width: 600px) {
+      .article-card {
+        padding: 1.45rem 1.6rem;
+      }
+    }
+
+    .article-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--accent-color, var(--led-amber));
+      box-shadow: 0 0 12px var(--accent-color, var(--led-amber));
+    }
+
+    .article-card:hover {
+      border-color: rgba(255, 255, 255, 0.22);
+      transform: translateY(-2px);
+    }
+
+    .accent-red { --accent-color: var(--led-red); }
+    .accent-amber { --accent-color: var(--led-amber); }
+    .accent-green { --accent-color: var(--led-green); }
+
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-bottom: 0.85rem;
+    }
+
+    /* Timeline Year Badge */
+    .year-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: #060709;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      padding: 0.22rem 0.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      letter-spacing: 0.1em;
+      color: var(--accent-color);
+      text-shadow: 0 0 8px var(--accent-color);
+    }
+
+    .year-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-color);
+      box-shadow: 0 0 8px var(--accent-color);
+    }
+
+    .category-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.22rem 0.6rem;
+      border-radius: 6px;
+      background: var(--bg-panel);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #d1d5db;
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1rem, 2.5vw, 1.18rem);
+      line-height: 1.38;
+      color: #ffffff;
+      margin-bottom: 0.65rem;
+    }
+
+    .card-body {
+      font-size: 0.96rem;
+      line-height: 1.68;
+      color: #cbd5e1;
+    }
+
+    /* Empty State */
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 3rem 1.5rem;
+      background: var(--bg-steel);
+      border: 1px dashed rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+    }
+
+    .empty-state.visible {
+      display: block;
+    }
+
+    .empty-title {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.4rem;
+    }
+
+    .empty-text {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .reset-btn {
+      appearance: none;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      color: #0a0c0f;
+      background: var(--led-amber);
+      border: none;
+      border-radius: 10px;
+      padding: 0.55rem 1.1rem;
+      cursor: pointer;
+      font-weight: 700;
+      transition: opacity 0.2s ease;
+    }
+
+    .reset-btn:hover {
+      opacity: 0.88;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border-subtle);
+      background: rgba(10, 12, 15, 0.9);
+      padding: 1.25rem 0;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.07em;
+      color: var(--text-muted);
+    }
+
+    .site-footer span {
+      color: var(--led-green);
     }
   </style>
 </head>
-<body class="font-sans antialiased min-h-screen flex flex-col selection:bg-ledAmber/30 selection:text-white">
+<body>
 
-  <!-- =========================================================
-       TOP TIME CIRCUITS HEADER
-       ========================================================= -->
-  <header class="sticky top-0 z-40 backdrop-blur-md bg-asphalt/85 border-b border-white/10">
-    <div class="max-w-3xl mx-auto px-4 py-3 sm:py-4">
-
-      <!-- Time Circuit LED Strip -->
-      <div class="flex items-center justify-between gap-2 mb-3">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <!-- Mini Flux Capacitor SVG Icon -->
-          <div id="fluxIndicator" class="w-9 h-9 rounded-xl bg-panel border border-white/15 flex items-center justify-center shrink-0 transition-all">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <path d="M12 12L5 5" class="text-fluxBlue" />
-              <path d="M12 12L19 5" class="text-fluxBlue" />
-              <path d="M12 12V20" class="text-ledAmber" />
-              <circle cx="12" cy="12" r="2.2" fill="#38bdf8" class="text-white" />
-            </svg>
-          </div>
-          <div class="min-w-0">
-            <h1 class="font-display font-bold text-base sm:text-lg tracking-wider text-white truncate">
-              NOTICIAS <span class="text-ledAmber">DEL FUTURO</span>
-            </h1>
-            <p class="font-mono text-[11px] sm:text-xs text-gray-400 tracking-widest truncate">
-              2026 — ENLACE BIO-TECH
-            </p>
-          </div>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <h1 class="brand-title">NOTICIAS <span>DEL FUTURO</span></h1>
+          <p class="brand-subtitle">Archivo Histórico: Década 2016 – 2026</p>
         </div>
 
-        <!-- Compact Time Circuit Year Readout -->
-        <div class="hidden sm:flex items-center gap-1.5 shrink-0">
-          <div class="led-box rounded-lg px-2.5 py-1 text-center">
-            <span class="block font-mono text-[9px] text-gray-500 uppercase tracking-widest">Mes</span>
-            <span class="font-mono text-sm led-red-text tracking-widest">DIC</span>
+        <div class="time-circuits" aria-hidden="true">
+          <div class="led-box">
+            <span class="led-label">Inicio</span>
+            <span class="led-value led-red">2016</span>
           </div>
-          <div class="led-box rounded-lg px-2.5 py-1 text-center">
-            <span class="block font-mono text-[9px] text-gray-500 uppercase tracking-widest">Año</span>
-            <span class="font-mono text-sm led-green-text tracking-widest">2026</span>
+          <div class="led-box">
+            <span class="led-label">Presente</span>
+            <span class="led-value led-green">2026</span>
           </div>
-          <div class="led-box rounded-lg px-2.5 py-1 text-center">
-            <span class="block font-mono text-[9px] text-gray-500 uppercase tracking-widest">Estado</span>
-            <span id="headerStatusLed" class="font-mono text-sm led-amber-text tracking-widest">LISTO</span>
+          <div class="led-box">
+            <span class="led-label">Hitos</span>
+            <span class="led-value led-amber">10</span>
           </div>
         </div>
       </div>
 
-      <!-- Mobile Status & Global Audio Briefing Button -->
-      <div class="flex flex-col sm:flex-row sm:items-center gap-2.5">
-        <!-- Real-time Search Bar -->
-        <div class="relative flex-1">
-          <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="11" cy="11" r="8"></circle>
-            <path d="m21 21-4.3-4.3"></path>
-          </svg>
-          <input
-            id="searchInput"
-            type="search"
-            placeholder="Buscar noticias, tecnología, entidades..."
-            aria-label="Buscar noticias"
-            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-steel border border-white/10 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-ledAmber/70 focus:ring-1 focus:ring-ledAmber/40 transition-all"
-          />
-        </div>
-
-        <!-- Global Play All Button -->
-        <button
-          id="playAllBtn"
-          type="button"
-          class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 active:scale-[0.98] text-black font-semibold text-sm shadow-lg shadow-amber-500/20 transition-all shrink-0 cursor-pointer"
-        >
-          <svg id="playAllIcon" class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-            <polygon points="5 3 19 12 5 21 5 3"></polygon>
-          </svg>
-          <span id="playAllLabel">Escuchar todo el boletín</span>
-        </button>
+      <!-- Real-time Search -->
+      <div class="search-wrapper">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input
+          id="searchInput"
+          class="search-input"
+          type="search"
+          placeholder="Buscar por título, palabra clave, año o categoría..."
+          aria-label="Buscar artículos"
+        />
       </div>
 
       <!-- Category Filter Pills -->
-      <nav aria-label="Filtrar por categoría" class="flex items-center gap-2 mt-3 overflow-x-auto no-scrollbar pb-0.5">
-        <button type="button" data-category="Todos" class="filter-pill active-pill px-3 py-1.5 rounded-full font-mono text-xs tracking-wide whitespace-nowrap border transition-all cursor-pointer">
-          Todos
-        </button>
-        <button type="button" data-category="Biocomputación" class="filter-pill px-3 py-1.5 rounded-full font-mono text-xs tracking-wide whitespace-nowrap border transition-all cursor-pointer">
-          Biocomputación
-        </button>
-        <button type="button" data-category="Biomecánica" class="filter-pill px-3 py-1.5 rounded-full font-mono text-xs tracking-wide whitespace-nowrap border transition-all cursor-pointer">
-          Biomecánica
-        </button>
-        <button type="button" data-category="Células Sintéticas" class="filter-pill px-3 py-1.5 rounded-full font-mono text-xs tracking-wide whitespace-nowrap border transition-all cursor-pointer">
-          Células Sintéticas
-        </button>
-        <button type="button" data-category="IA & Robótica" class="filter-pill px-3 py-1.5 rounded-full font-mono text-xs tracking-wide whitespace-nowrap border transition-all cursor-pointer">
-          IA &amp; Robótica
-        </button>
+      <nav class="pills-row" aria-label="Filtrar por categoría">
+        <button type="button" class="filter-pill active" data-category="Todos">Todos</button>
+        <button type="button" class="filter-pill" data-category="Biocomputación e IA">Biocomputación e IA</button>
+        <button type="button" class="filter-pill" data-category="Genética y Células">Genética y Células</button>
+        <button type="button" class="filter-pill" data-category="Biomecánica y Prótesis">Biomecánica y Prótesis</button>
+        <button type="button" class="filter-pill" data-category="Medicina del Futuro">Medicina del Futuro</button>
       </nav>
     </div>
   </header>
 
-  <!-- =========================================================
-       MAIN CONTENT: ARTICLES FEED
-       ========================================================= -->
-  <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-6">
+  <!-- Main Content -->
+  <main>
+    <div class="container">
+      <div class="feed-meta">
+        <span id="resultsCount">MOSTRANDO <strong class="led-green">10</strong> / 10 REGISTROS</span>
+        <span>CRONOLOGÍA 2016–2026</span>
+      </div>
 
-    <!-- Audio Alert / Unsupported Speech Banner (hidden by default) -->
-    <div id="audioNotice" class="hidden mb-5 rounded-xl bg-red-950/50 border border-ledRed/40 px-4 py-3 text-sm text-red-200">
-      Tu navegador no admite síntesis de voz (Web Speech API). Puedes seguir leyendo y buscando todos los artículos normalmente.
-    </div>
+      <section id="articlesList" class="articles-list" aria-live="polite"></section>
 
-    <!-- Compact Index Counter -->
-    <div class="flex items-center justify-between mb-4 px-1">
-      <p id="resultsCounter" class="font-mono text-xs text-gray-400 tracking-wider">
-        MOSTRANDO <span class="text-ledGreen">6</span> / 6 TRANSMISIONES
-      </p>
-      <p id="nowPlayingText" class="font-mono text-xs text-fluxBlue truncate max-w-[55%] hidden">
-        ● REPRODUCIENDO AUDIO
-      </p>
-    </div>
-
-    <!-- Articles Container (rendered dynamically by JS) -->
-    <section id="articlesContainer" class="space-y-4"></section>
-
-    <!-- Empty Search State -->
-    <div id="emptyState" class="hidden text-center py-14 px-6 rounded-2xl bg-steel/60 border border-white/10">
-      <p class="font-mono text-ledAmber text-sm tracking-widest mb-2">SIN REGISTROS EN ESTA LÍNEA TEMPORAL</p>
-      <p class="text-gray-400 text-sm mb-4">No encontramos artículos que coincidan con tu búsqueda.</p>
-      <button
-        id="resetFiltersBtn"
-        type="button"
-        class="px-4 py-2 rounded-xl bg-panel border border-white/15 hover:border-ledAmber/50 text-sm text-white transition-all cursor-pointer"
-      >
-        Restablecer filtros
-      </button>
+      <div id="emptyState" class="empty-state">
+        <p class="empty-title led-amber">SIN RESULTADOS EN ESTA LÍNEA TEMPORAL</p>
+        <p class="empty-text">Ningún artículo coincide con los filtros o el término buscado.</p>
+        <button id="resetBtn" type="button" class="reset-btn">RESTABLECER FILTROS</button>
+      </div>
     </div>
   </main>
 
-  <!-- =========================================================
-       FOOTER
-       ========================================================= -->
-  <footer class="border-t border-white/10 bg-asphalt/80 mt-8">
-    <div class="max-w-3xl mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
-      <p class="font-mono text-xs text-gray-400 tracking-wider">
-        Publicado en GitHub Pages &bull; <span class="text-ledAmber">Noticias del Futuro</span>
-      </p>
-      <p class="font-mono text-[11px] text-gray-500">
-        88 MPH &bull; SÍNTESIS DE VOZ ES-ES INTEGRADA
-      </p>
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      Archivo interactivo listo para GitHub Pages &bull; <span>Satajnia / Nilda-items</span>
     </div>
   </footer>
 
-  <!-- =========================================================
-       APPLICATION LOGIC (DATA, SEARCH, FILTER & WEB SPEECH API)
-       ========================================================= -->
   <script>
-    // Complete dataset of the 2026 bio-tech news briefing
+    // Curated 10 breakthrough articles (2016 - 2026)
     const ARTICLES = [
       {
         id: 1,
-        code: "BT-01",
-        category: "Biocomputación",
-        date: "ABRIL 2026",
-        source: "Universidad de Princeton",
+        year: "2016",
+        category: "Biocomputación e IA",
         accent: "amber",
-        title: "Neuronas humanas en chips 3D: computación viva ultraeficiente",
-        summary:
-          "Investigadores de Princeton presentaron un dispositivo biohíbrido en 3D que integra neuronas vivas con una malla microscópica flexible de electrodos.",
-        body:
-          "En abril de 2026, investigadores de la Universidad de Princeton presentaron un dispositivo biohíbrido en tres dimensiones que integra neuronas humanas vivas con una malla microscópica flexible de cables metálicos y electrodos. Al entrenar estas redes neuronales biológicas con estímulos eléctricos, lograron que el sistema reconociera patrones espaciales y temporales. El gran objetivo es cerrar la brecha energética brutal frente a la inteligencia artificial actual: nuestro cerebro realiza cálculos complejos consumiendo aproximadamente una millonésima parte de la energía que gasta una IA moderna."
+        title: "AlphaGo derrota al campeón mundial de Go y abre la era de la IA biológica",
+        summary: "El hito de DeepMind que demostró que las redes neuronales podían resolver problemas de intuición y complejidad combinatoria que antes eran exclusivos de la mente humana, sentando las bases del descubrimiento científico asistido por IA."
       },
       {
         id: 2,
-        code: "BT-02",
-        category: "Biomecánica",
-        date: "MARZO 2026",
-        source: "MIT",
-        accent: "green",
-        title: "Implantes vivos para revivir órganos paralizados",
-        summary:
-          "El MIT desarrolló un sistema biohíbrido que reconecta nervios para convertir músculos en pequeños motores naturales.",
-        body:
-          "En marzo de 2026, el Instituto Tecnológico de Massachusetts (MIT) desarrolló el primer sistema biohíbrido vivo que utiliza nervios reconectados para convertir músculos en pequeños motores capaces de devolver movimiento a órganos paralizados. Representa un paso gigante más allá de los marcapasos o implantes rígidos tradicionales, aprovechando la propia eficiencia bioquímica del cuerpo humano."
+        year: "2017",
+        category: "Biocomputación e IA",
+        accent: "amber",
+        title: "Nace la arquitectura Transformer (el motor de AlphaFold y los LLM)",
+        summary: "El diseño algorítmico que permitió a las máquinas entender patrones complejos, convirtiéndose años después en el corazón tanto de los modelos de lenguaje como de la predicción molecular."
       },
       {
         id: 3,
-        code: "BT-03",
-        category: "Células Sintéticas",
-        date: "2026",
-        source: "Biología Sintética / Syntax Bio",
-        accent: "red",
-        title: "Células sintéticas y programación celular sin cortar ADN",
-        summary:
-          "Primera célula sintética capaz de crecer y dividirse por sí misma, junto con la tecnología Cellgorithm para crear células productoras de insulina en 4 días.",
-        body:
-          "Por primera vez en 2026, los científicos han logrado construir una célula sintética capaz de crecer y dividirse por sí misma, uno de los mayores hitos biológicos de la década. En paralelo, empresas como Syntax Bio están usando una tecnología epigenética llamada Cellgorithm —basada en CRISPR sin cortar el ADN— para dar instrucciones directas a células madre y transformarlas en células beta pancreáticas, productoras de insulina, en apenas cuatro días."
+        year: "2020",
+        category: "Biocomputación e IA",
+        accent: "amber",
+        title: "AlphaFold resuelve el plegamiento de proteínas",
+        summary: "Uno de los mayores misterios de la biología durante 50 años cayó en cuestión de días gracias a la IA, acelerando el diseño de fármacos y abriendo la puerta a la biología programable."
       },
       {
         id: 4,
-        code: "BT-04",
-        category: "IA & Robótica",
-        date: "NOVIEMBRE 2026",
-        source: "Neuro-Robótica",
-        accent: "amber",
-        title: "Un cerebro digital de mosca controlando un cuerpo robótico",
-        summary:
-          "Una simulación digital completa del cerebro de una mosca de la fruta mueve un cuerpo virtual y físico de forma autónoma.",
-        body:
-          "A finales de noviembre de 2026, un equipo científico conectó una simulación digital del cerebro de una mosca de la fruta a un cuerpo virtual y físico para hacerla caminar de forma autónoma. Es uno de los experimentos más cercanos a cargar un sistema nervioso real en una máquina, abriendo una nueva era en el control motor robótico de bajo consumo."
+        year: "2020",
+        category: "Medicina del Futuro",
+        accent: "red",
+        title: "Revolución del ARN mensajero (ARNm)",
+        summary: "Tras décadas de investigación, las vacunas de ARNm demostraron que podemos \"enviar instrucciones de software\" seguras y rápidas a nuestras células para combatir patógenos, abriendo el camino hacia vacunas personalizadas contra el cáncer."
       },
       {
         id: 5,
-        code: "BT-05",
-        category: "Biomecánica",
-        date: "2026",
-        source: "ETH Zúrich",
+        year: "2023",
+        category: "Genética y Células",
         accent: "green",
-        title: "Robótica biohíbrida con músculos y tendones reales impresos en 3D",
-        summary:
-          "Unidades funcionales de músculo y tendón vivos acopladas a hueso sintético para eliminar pérdidas de energía.",
-        body:
-          "Investigadores del ETH Zúrich lograron imprimir en 3D unidades funcionales de músculo y tendón vivos acopladas a un hueso sintético rígido. Al imitar el tendón natural como amortiguador y transmisor de fuerza, han resuelto el problema histórico de pérdida de energía mecánica al unir tejido blando vivo con piezas mecánicas duras en robótica y prótesis de nueva generación."
+        title: "Aprobación histórica de las primeras terapias CRISPR en humanos",
+        summary: "La FDA aprueba los primeros tratamientos de edición genética para la anemia de células falciformes, marcando el paso de leer el ADN a reescribirlo directamente para curar enfermedades hereditarias."
       },
       {
         id: 6,
-        code: "BT-06",
-        category: "IA & Robótica",
-        date: "NOVIEMBRE 2026",
-        source: "Laboratorios Autónomos",
+        year: "2024",
+        category: "Biomecánica y Prótesis",
+        accent: "green",
+        title: "Bioimpresión 3D de tejidos y modelos Organ-on-a-Chip",
+        summary: "La ingeniería de tejidos alcanza la madurez permitiendo imprimir \"bio-tintas\" con células humanas y probar fármacos en órganos en miniatura, reduciendo la necesidad de experimentación animal."
+      },
+      {
+        id: 7,
+        year: "2025",
+        category: "Genética y Células",
+        accent: "green",
+        title: "Edición genética de precisión (Prime Editing y Base Editing)",
+        summary: "Tecnologías capaces de hacer \"buscar y reemplazar\" en el ADN con un margen de error mínimo y tratamientos de una sola dosis para reducir permanentemente riesgos cardiovasculares."
+      },
+      {
+        id: 8,
+        year: "2026",
+        category: "Medicina del Futuro",
         accent: "red",
-        title: "Laboratorios biológicos gestionados íntegramente por agentes de IA",
-        summary:
-          "Agentes de inteligencia artificial diseñan y ejecutan experimentos biológicos de forma autónoma.",
-        body:
-          "En noviembre de 2026 se documentó un laboratorio de biología operado íntegramente por agentes de inteligencia artificial que diseñaban, ejecutaban y ajustaban experimentos de forma autónoma. Los investigadores humanos únicamente entraban para vaciar la basura y reponer suministros básicos, acelerando drásticamente los ciclos de descubrimiento científico."
+        title: "Vacunas personalizadas de ARNm contra el cáncer y fármacos diseñados por IA",
+        summary: "Tratamientos creados a medida a partir de las mutaciones exactas del tumor de cada paciente avanzan hacia fases clínicas finales, mientras la IA diseña nuevas moléculas y controla estándares regulatorios."
+      },
+      {
+        id: 9,
+        year: "2026",
+        category: "Biomecánica y Prótesis",
+        accent: "green",
+        title: "Robótica biohíbrida: músculos y tendones vivos en huesos sintéticos",
+        summary: "Investigadores logran imprimir en 3D unidades funcionales de músculo y tendón reales acopladas a estructuras rígidas, resolviendo la pérdida de energía entre lo orgánico y lo mecánico, junto con implantes vivos que devuelven movimiento a órganos paralizados."
+      },
+      {
+        id: 10,
+        year: "2026",
+        category: "Biocomputación e IA",
+        accent: "amber",
+        title: "Neuronas humanas en chips 3D, células sintéticas y laboratorios autónomos",
+        summary: "Se presenta el primer dispositivo biohíbrido 3D de neuronas vivas capaces de aprender, la creación de células sintéticas que crecen y se dividen por sí mismas, y laboratorios biológicos gestionados íntegramente por agentes de IA sin contaminación humana."
       }
     ];
 
-    // Accent style mapping matching Time Circuits LED palette
-    const ACCENT_STYLES = {
-      amber: {
-        badge: "text-ledAmber border-ledAmber/40 bg-ledAmber/10",
-        dot: "bg-ledAmber shadow-[0_0_8px_rgba(255,170,0,0.8)]",
-        borderHover: "hover:border-ledAmber/45",
-      },
-      green: {
-        badge: "text-ledGreen border-ledGreen/40 bg-ledGreen/10",
-        dot: "bg-ledGreen shadow-[0_0_8px_rgba(52,232,106,0.8)]",
-        borderHover: "hover:border-ledGreen/45",
-      },
-      red: {
-        badge: "text-ledRed border-ledRed/40 bg-ledRed/10",
-        dot: "bg-ledRed shadow-[0_0_8px_rgba(255,59,48,0.8)]",
-        borderHover: "hover:border-ledRed/45",
-      },
-    };
-
-    // UI State
+    // State
     let activeCategory = "Todos";
     let searchQuery = "";
-    let currentlySpeakingId = null; // article id or "ALL"
-    let isReadingAll = false;
-    let readAllQueue = [];
-    let readAllIndex = 0;
 
-    // DOM References
-    const articlesContainer = document.getElementById("articlesContainer");
+    // DOM Elements
+    const articlesList = document.getElementById("articlesList");
     const searchInput = document.getElementById("searchInput");
     const filterPills = document.querySelectorAll(".filter-pill");
-    const resultsCounter = document.getElementById("resultsCounter");
+    const resultsCount = document.getElementById("resultsCount");
     const emptyState = document.getElementById("emptyState");
-    const resetFiltersBtn = document.getElementById("resetFiltersBtn");
-    const playAllBtn = document.getElementById("playAllBtn");
-    const playAllLabel = document.getElementById("playAllLabel");
-    const playAllIcon = document.getElementById("playAllIcon");
-    const fluxIndicator = document.getElementById("fluxIndicator");
-    const headerStatusLed = document.getElementById("headerStatusLed");
-    const nowPlayingText = document.getElementById("nowPlayingText");
-    const audioNotice = document.getElementById("audioNotice");
+    const resetBtn = document.getElementById("resetBtn");
 
-    const speechSupported = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
-    if (!speechSupported) {
-      audioNotice.classList.remove("hidden");
-      playAllBtn.disabled = true;
-      playAllBtn.classList.add("opacity-50", "cursor-not-allowed");
-    }
-
-    // Filter pills active/inactive classes
-    function updatePillStyles() {
-      filterPills.forEach((pill) => {
-        const isActive = pill.dataset.category === activeCategory;
-        if (isActive) {
-          pill.classList.add("bg-ledAmber/15", "text-ledAmber", "border-ledAmber/60");
-          pill.classList.remove("bg-steel", "text-gray-400", "border-white/10", "hover:text-white");
-        } else {
-          pill.classList.remove("bg-ledAmber/15", "text-ledAmber", "border-ledAmber/60");
-          pill.classList.add("bg-steel", "text-gray-400", "border-white/10", "hover:text-white");
-        }
+    function escapeHTML(str) {
+      return str.replace(/[&<>"']/g, (char) => {
+        const map = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+        return map[char];
       });
     }
 
-    // Returns filtered articles array
-    function getFilteredArticles() {
+    function render() {
       const q = searchQuery.trim().toLowerCase();
-      return ARTICLES.filter((art) => {
-        const matchesCat = activeCategory === "Todos" || art.category === activeCategory;
-        if (!matchesCat) return false;
+
+      const filtered = ARTICLES.filter((art) => {
+        const matchCategory = activeCategory === "Todos" || art.category === activeCategory;
+        if (!matchCategory) return false;
         if (!q) return true;
         return (
           art.title.toLowerCase().includes(q) ||
-          art.category.toLowerCase().includes(q) ||
-          art.source.toLowerCase().includes(q) ||
           art.summary.toLowerCase().includes(q) ||
-          art.body.toLowerCase().includes(q)
+          art.year.toLowerCase().includes(q) ||
+          art.category.toLowerCase().includes(q)
         );
       });
-    }
 
-    // Pick the best Spanish voice available on the device
-    function getSpanishVoice() {
-      if (!speechSupported) return null;
-      const voices = window.speechSynthesis.getVoices();
-      return (
-        voices.find((v) => v.lang === "es-ES") ||
-        voices.find((v) => v.lang.startsWith("es-")) ||
-        null
-      );
-    }
+      resultsCount.innerHTML = `MOSTRANDO <strong class="led-green">${filtered.length}</strong> / ${ARTICLES.length} REGISTROS`;
 
-    // Update header & card audio indicators
-    function updateAudioUI() {
-      const isPlaying = currentlySpeakingId !== null;
-
-      if (isPlaying) {
-        fluxIndicator.classList.add("flux-active", "border-fluxBlue/60");
-        headerStatusLed.textContent = "AUDIO";
-        headerStatusLed.className = "font-mono text-sm led-green-text tracking-widest";
-        nowPlayingText.classList.remove("hidden");
-      } else {
-        fluxIndicator.classList.remove("flux-active", "border-fluxBlue/60");
-        headerStatusLed.textContent = "LISTO";
-        headerStatusLed.className = "font-mono text-sm led-amber-text tracking-widest";
-        nowPlayingText.classList.add("hidden");
-      }
-
-      // Global Play All button state
-      if (isReadingAll) {
-        playAllLabel.textContent = "Detener boletín";
-        playAllIcon.innerHTML = '<rect x="6" y="6" width="12" height="12" rx="2"></rect>';
-      } else {
-        playAllLabel.textContent = "Escuchar todo el boletín";
-        playAllIcon.innerHTML = '<polygon points="5 3 19 12 5 21 5 3"></polygon>';
-      }
-
-      // Individual card buttons
-      document.querySelectorAll(".speak-btn").forEach((btn) => {
-        const id = Number(btn.dataset.id);
-        const label = btn.querySelector(".btn-label");
-        const icon = btn.querySelector(".btn-icon");
-        const card = btn.closest("article");
-
-        if (currentlySpeakingId === id) {
-          btn.classList.remove("bg-panel", "text-white", "border-white/15", "hover:border-fluxBlue/60");
-          btn.classList.add("bg-fluxBlue/20", "text-fluxBlue", "border-fluxBlue/60");
-          label.textContent = "Detener";
-          icon.innerHTML = '<rect x="6" y="6" width="12" height="12" rx="2"></rect>';
-          if (card) card.classList.add("ring-1", "ring-fluxBlue/50");
-        } else {
-          btn.classList.add("bg-panel", "text-white", "border-white/15", "hover:border-fluxBlue/60");
-          btn.classList.remove("bg-fluxBlue/20", "text-fluxBlue", "border-fluxBlue/60");
-          label.textContent = "Escuchar artículo";
-          icon.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>';
-          if (card) card.classList.remove("ring-1", "ring-fluxBlue/50");
-        }
-      });
-    }
-
-    // Stop any active speech cleanly
-    function stopSpeech() {
-      if (speechSupported) {
-        window.speechSynthesis.cancel();
-      }
-      isReadingAll = false;
-      currentlySpeakingId = null;
-      readAllQueue = [];
-      readAllIndex = 0;
-      updateAudioUI();
-    }
-
-    // Speak a single article by ID
-    function speakArticle(article) {
-      if (!speechSupported || !article) return;
-
-      const utterance = new SpeechSynthesisUtterance(
-        `${article.title}. ${article.source}, ${article.date}. ${article.body}`
-      );
-      utterance.lang = "es-ES";
-      utterance.rate = 1.02;
-      const esVoice = getSpanishVoice();
-      if (esVoice) utterance.voice = esVoice;
-
-      currentlySpeakingId = article.id;
-      nowPlayingText.textContent = `● AUDIO: ${article.code}`;
-      updateAudioUI();
-
-      utterance.onend = () => {
-        if (isReadingAll) {
-          readAllIndex++;
-          if (readAllIndex < readAllQueue.length) {
-            speakArticle(readAllQueue[readAllIndex]);
-          } else {
-            stopSpeech();
-          }
-        } else {
-          currentlySpeakingId = null;
-          updateAudioUI();
-        }
-      };
-
-      utterance.onerror = () => {
-        stopSpeech();
-      };
-
-      window.speechSynthesis.speak(utterance);
-    }
-
-    // Toggle single article audio
-    function toggleArticleAudio(id) {
-      if (!speechSupported) return;
-      if (currentlySpeakingId === id && !isReadingAll) {
-        stopSpeech();
-        return;
-      }
-      stopSpeech();
-      const article = ARTICLES.find((a) => a.id === id);
-      if (article) speakArticle(article);
-    }
-
-    // Toggle continuous briefing audio
-    function togglePlayAll() {
-      if (!speechSupported) return;
-      if (isReadingAll) {
-        stopSpeech();
-        return;
-      }
-      const list = getFilteredArticles();
-      if (!list.length) return;
-      stopSpeech();
-      isReadingAll = true;
-      readAllQueue = list;
-      readAllIndex = 0;
-      speakArticle(readAllQueue[0]);
-    }
-
-    // Render articles into the DOM
-    function renderArticles() {
-      const list = getFilteredArticles();
-      resultsCounter.innerHTML = `MOSTRANDO <span class="text-ledGreen">${list.length}</span> / ${ARTICLES.length} TRANSMISIONES`;
-
-      if (list.length === 0) {
-        articlesContainer.innerHTML = "";
-        emptyState.classList.remove("hidden");
+      if (filtered.length === 0) {
+        articlesList.innerHTML = "";
+        emptyState.classList.add("visible");
         return;
       }
 
-      emptyState.classList.add("hidden");
+      emptyState.classList.remove("visible");
 
-      articlesContainer.innerHTML = list
-        .map((art) => {
-          const style = ACCENT_STYLES[art.accent] || ACCENT_STYLES.amber;
-          return `
-            <article class="rounded-2xl bg-steel/90 border border-white/10 ${style.borderHover} p-4 sm:p-5 transition-all shadow-lg shadow-black/30">
-              <!-- Top Metadata Row -->
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                <div class="flex items-center gap-2">
-                  <span class="w-2 h-2 rounded-full ${style.dot}"></span>
-                  <span class="font-mono text-[11px] px-2 py-0.5 rounded-md border ${style.badge}">
-                    ${art.category.toUpperCase()}
-                  </span>
-                </div>
-                <div class="font-mono text-[11px] text-gray-400 tracking-wider">
-                  <span class="text-gray-500">${art.code}</span> &bull; ${art.date}
-                </div>
-              </div>
-
-              <!-- Title & Source -->
-              <h2 class="font-display font-bold text-base sm:text-lg text-white leading-snug mb-1.5">
-                ${art.title}
-              </h2>
-              <p class="font-mono text-xs text-ledAmber/90 mb-3 tracking-wide">
-                Fuente: ${art.source}
-              </p>
-
-              <!-- Readable Body -->
-              <p class="text-sm sm:text-[15px] text-gray-300 leading-relaxed mb-4">
-                ${art.body}
-              </p>
-
-              <!-- Audio Control Footer -->
-              <div class="flex items-center justify-between gap-3 pt-3 border-t border-white/5">
-                <button
-                  type="button"
-                  data-id="${art.id}"
-                  ${!speechSupported ? "disabled" : ""}
-                  class="speak-btn flex items-center gap-2 px-3.5 py-2 rounded-xl bg-panel border border-white/15 hover:border-fluxBlue/60 text-white text-xs sm:text-sm font-medium transition-all cursor-pointer active:scale-[0.98]"
-                >
-                  <svg class="btn-icon w-4 h-4 fill-none stroke-current" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-                  </svg>
-                  <span class="btn-label">Escuchar artículo</span>
-                </button>
-                <span class="font-mono text-[10px] text-gray-500 hidden sm:inline tracking-widest">
-                  ES-ES &bull; WEB SPEECH
-                </span>
-              </div>
-            </article>
-          `;
-        })
+      articlesList.innerHTML = filtered
+        .map((art) => `
+          <article class="article-card accent-${art.accent}">
+            <div class="card-top">
+              <span class="year-badge">
+                <span class="year-dot" aria-hidden="true"></span>
+                ${escapeHTML(art.year)}
+              </span>
+              <span class="category-tag">${escapeHTML(art.category)}</span>
+            </div>
+            <h2 class="card-title">${escapeHTML(art.title)}</h2>
+            <p class="card-body">${escapeHTML(art.summary)}</p>
+          </article>
+        `)
         .join("");
-
-      // Bind click events to newly rendered speak buttons
-      document.querySelectorAll(".speak-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          toggleArticleAudio(Number(btn.dataset.id));
-        });
-      });
-
-      updateAudioUI();
     }
 
     // Event Listeners
     searchInput.addEventListener("input", (e) => {
       searchQuery = e.target.value;
-      renderArticles();
+      render();
     });
 
     filterPills.forEach((pill) => {
       pill.addEventListener("click", () => {
+        filterPills.forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
         activeCategory = pill.dataset.category;
-        updatePillStyles();
-        renderArticles();
+        render();
       });
     });
 
-    resetFiltersBtn.addEventListener("click", () => {
-      activeCategory = "Todos";
+    resetBtn.addEventListener("click", () => {
       searchQuery = "";
       searchInput.value = "";
-      updatePillStyles();
-      renderArticles();
+      activeCategory = "Todos";
+      filterPills.forEach((p) => {
+        p.classList.toggle("active", p.dataset.category === "Todos");
+      });
+      render();
     });
 
-    playAllBtn.addEventListener("click", togglePlayAll);
-
-    // Stop speech gracefully when leaving the page
-    window.addEventListener("beforeunload", stopSpeech);
-
-    // Initialize voices (needed on some mobile browsers)
-    if (speechSupported && window.speechSynthesis.onvoiceschanged !== undefined) {
-      window.speechSynthesis.onvoiceschanged = () => getSpanishVoice();
-    }
-
     // Initial render
-    updatePillStyles();
-    renderArticles();
+    render();
   </script>
 </body>
 </html>
